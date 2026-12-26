@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">NEXUS AI</string>
+    <string name="notif_channel_id">nexus_coordinator_channel</string>
+    <string name="notif_channel_name">NEXUS AI Coordinator Service</string>
+    <string name="notif_title">NEXUS AI Coordinator Active</string>
+    <string name="notif_text">Local loopback server listening on 127.0.0.1:8765</string>
+</resources>
