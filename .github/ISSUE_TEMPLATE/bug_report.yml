@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a crash, build failure, or unexpected behavior in NEXUS AI
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Briefly describe what happened and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps to reproduce the issue.
+      placeholder: |
+        1. Set Phone 1 as Host and Phone 2 as Worker
+        2. Import model ...
+        3. Tap Load ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Device(s), RAM, and Android version
+      placeholder: "e.g., Moto G37 Power (4 GB, Android 14) + Moto G64 (12 GB, Android 14)"
+    validations:
+      required: true
+  - type: dropdown
+    id: topology
+    attributes:
+      label: Execution topology
+      options:
+        - Solo Local / Case 1 (Host Compute)
+        - Case 2 (Full Worker Offload)
+        - Case 3 (Dual-Node Ratio Split)
+        - Pairing / Discovery / UI
+        - Build / CI
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Model details & logs
+      description: GGUF model name/quantization, Wi-Fi band (2.4/5 GHz), and any error message or logcat snippet.

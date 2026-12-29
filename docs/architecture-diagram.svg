@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">NEXUS AI Distributed Offline LLM Inference Architecture</title>
+  <desc id="desc">Diagram showing Phone 1 (Host) and Phone 2 (Worker) pooling RAM and CPU over local Wi-Fi via ggml-rpc TCP 50052 with ECDSA P-256 and SAS pairing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="340" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="878" height="338" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="440" y="38" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">NEXUS AI — 2-Phone Distributed Inference Pool</text>
+  <text x="440" y="59" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">100% Offline • Zero Cloud APIs • Zero Root Required • arm64-v8a (Android 11+)</text>
+
+  <!-- Phone 1 (Host) -->
+  <rect x="44" y="88" width="276" height="190" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <rect x="44" y="88" width="276" height="34" rx="10" fill="#064e3b"/>
+  <text x="182" y="110" text-anchor="middle" fill="#6ee7b7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Phone 1 — Host Node (RIG 1/2)</text>
+
+  <rect x="64" y="138" width="236" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="182" y="160" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Compose Chat UI + SQLite/FTS</text>
+
+  <rect x="64" y="184" width="236" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="182" y="206" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">llama.cpp Engine (Local Layers)</text>
+
+  <rect x="64" y="230" width="236" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="182" y="250" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Health: 127.0.0.1:8765/health</text>
+
+  <!-- Center Wi-Fi / RPC Bridge -->
+  <line x1="322" y1="162" x2="556" y2="162" stroke="#10b981" stroke-width="2.5" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <rect x="358" y="134" width="164" height="24" rx="12" fill="#064e3b" stroke="#10b981"/>
+  <text x="440" y="150" text-anchor="middle" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">UDP Discovery • SAS Pairing</text>
+
+  <line x1="322" y1="214" x2="556" y2="214" stroke="#38bdf8" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="352" y="224" width="176" height="40" rx="8" fill="#0c4a6e" stroke="#38bdf8"/>
+  <text x="440" y="241" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ggml-rpc (TCP 50052)</text>
+  <text x="440" y="256" text-anchor="middle" fill="#7dd3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">Tensors + Q8_0 KV-Cache</text>
+
+  <!-- Phone 2 (Worker) -->
+  <rect x="560" y="88" width="276" height="190" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="560" y="88" width="276" height="34" rx="10" fill="#0c4a6e"/>
+  <text x="698" y="110" text-anchor="middle" fill="#7dd3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Phone 2 — Worker Node (RIG 2/2)</text>
+
+  <rect x="580" y="138" width="236" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="698" y="160" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Mirrored Chat &amp; Shared Memory</text>
+
+  <rect x="580" y="184" width="236" height="36" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="698" y="206" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">ggml-rpc Worker (Offloaded Layers)</text>
+
+  <rect x="580" y="230" width="236" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="698" y="250" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">ECDSA P-256 • AndroidKeyStore</text>
+
+  <!-- Footer bar -->
+  <rect x="44" y="294" width="792" height="28" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="440" y="312" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Auto-Placement:  Solo / Case 1 (Host Compute)  •  Case 2 (Worker Offload)  •  Case 3 (Dual-Node Ratio Split — 14B @ 1.1 tok/s on 4 GB + 12 GB)</text>
+</svg>
